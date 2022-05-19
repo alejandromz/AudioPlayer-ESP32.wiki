@@ -6,3 +6,32 @@ Inicialmente se plantea desarrollar un sistema que sea capaz de leer audiolibros
 
 ![image](https://user-images.githubusercontent.com/37418752/169307154-3fea7118-0a71-4bf4-b7c6-fd1f40957622.png)
 
+
+# Características técnicas
+A continuación, se va a hacer la justificación de cuales fueron los componentes que se decidieron utilizar para el proyecto. Estos componentes van desde el microcontrolador escogido, pasando por el lenguaje de programación en el que se va a desarrollar el software y el hardware con el que se va a desarrollar el sistema embebido. Se incluyen algunas anotaciones con estampillas de tiempo en donde se documentan los momentos en los que se hicieron adiciones o modificaciones a los componentes escogidos.
+
+## ESP32
+
+## Micropython
+
+## Hardware
+
+# Desarrollo del Proyecto
+
+## Prueba de los módulos individuales
+
+### Amplificador MAX98357A (I2S)
+
+### Lector de tarjeta MicroSD
+
+### Joystick
+
+### Display LCD (I2C)
+
+## Desarrollo de la placa en KiKad
+
+### Esquemático
+
+### PCB
+
+## Diseño de la carcasa
