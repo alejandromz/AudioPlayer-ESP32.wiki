@@ -14,7 +14,7 @@ A continuación, se va a hacer la justificación de cuales fueron los componente
 El microcontrolador escogido fue la ESP32, específicamente el módulo ESP32-WROOM-32. Se seleccionó este módulo por varios factores. Primero que todo, es importante resaltar que tanto el módulo como la tarjeta de desarrollo son muy asequibles, con un precio que varia entre los $20,000 y $35,000 COP. Sin embargo, a pesar de tener este precio, la tarjeta es de muy buena calidad, con suficiente capacidad de memoria y velocidad de procesamiento para llevar a cabo las tareas necesarias para el proyecto. Además de esto, la ESP32 tiene la facilidad de que cuenta con capacidades WiFi y Bluetooth integradas, sin necesidad de adjuntar una antena. Todo esto, combinado con el hecho de que es una tarjeta muy popular de la que se encuentra mucha documentación en línea hizo que fuera una selección muy clara.
 
 ## Micropython
-Ya habiendo decidido la tarjeta de desarrollo que se iba a utilizar para el proyecto, el siguiente paso es 
+Ya habiendo decidido la tarjeta de desarrollo que se iba a utilizar para el proyecto, el siguiente paso fue determinar el lenguaje de programación en el cual lo íbamos a desarrollar. Para tomar esta decisión la primera consideración que se tomó fue que el lenguaje fuera compatible con la ESP32. Afortunadamente, otro de los puntos fuertes de esta tarjeta es que su arquitectura es compatible con muchos lenguajes de programación. La decisión final de que lenguaje utilizar fue entre C++, Micropython, eLua y Zephyr OS. Todos estos lenguajes presentan algunas ventajas clave, sin embargo, la decisión final fue hacer el desarrollo del proyecto en Micropython (_Marzo 29_).
 
 ## Hardware
 
