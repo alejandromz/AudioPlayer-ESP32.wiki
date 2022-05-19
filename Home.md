@@ -45,6 +45,8 @@ Ya habiendo decidido la tarjeta de desarrollo que se iba a utilizar para el proy
 ## Desarrollo de la placa en KiKad
 
 ### Esquemático
+![image](https://user-images.githubusercontent.com/37418752/169318775-b1c75b93-2909-46ce-99ac-f21472453197.png)
+
 
 ### PCB
 
