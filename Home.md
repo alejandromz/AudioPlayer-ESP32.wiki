@@ -18,6 +18,16 @@ Ya habiendo decidido la tarjeta de desarrollo que se iba a utilizar para el proy
 
 ## Hardware
 
+### Interfaz Gráfica
+
+### Interfaz Física
+
+### Amplificador de audio
+
+### Almacenamiento externo
+
+### Alimentación
+
 # Desarrollo del Proyecto
 
 ## Prueba de los módulos individuales
