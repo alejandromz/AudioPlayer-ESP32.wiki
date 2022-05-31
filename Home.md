@@ -37,10 +37,13 @@ Ya habiendo decidido la tarjeta de desarrollo que se iba a utilizar para el proy
 ### Lector de tarjeta MicroSD
 
 ### Joystick
+`x = ADC(Pin(34))`
 
 ### Display LCD (I2C)
 
 ## Integración del Software
+
+### Menu a partir de jpoystick, microSD y LCD
 
 ## Desarrollo de la placa en KiKad
 
