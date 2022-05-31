@@ -38,10 +38,11 @@ A continuación, se presenta los códigos y métodos usados para las pruebas de 
 ### Lector de tarjeta MicroSD
 
 ### Joystick
-El modulo Joystick usado para este proyecto es el KY-023 que se muestra a continuacion 
+El módulo Joystick usado para este proyecto es el KY-023 que se muestra a continuación
 
 ![image](https://uelectronics.com/wp-content/uploads/2017/06/ky-023-V9.jpg)
 
+las conexiones correspondientes se pueden visualizar en el propio código hacia la ESP32 para realizar la respectiva prueba
 
 
 ```python
@@ -65,6 +66,8 @@ while True:
     
 
 ```
+
+Esto con el fin de visualizar en el panel de ejecución los valores arrojados de cada pin en el eje X y el eje Y, a su vez del valor correspondiente a el pin de el botón sw, el cual tendrá un valor de 1 (uno) al no oprimirlo y un valor de 0 (cero) al oprimirlo.
 
 ### Display LCD (I2C)
 
