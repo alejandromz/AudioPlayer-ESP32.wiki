@@ -42,8 +42,7 @@ El módulo Joystick usado para este proyecto es el KY-023 que se muestra a conti
 
 ![image](https://uelectronics.com/wp-content/uploads/2017/06/ky-023-V9.jpg)
 
-las conexiones correspondientes se pueden visualizar en el propio código hacia la ESP32 para realizar la respectiva prueba
-
+las conexiones correspondientes se pueden visualizar en el propio código hacia la ESP32 para realizar la respectiva prueba, el código usado es el siguiente:
 
 ```python
 from machine import Pin, ADC
