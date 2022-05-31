@@ -31,12 +31,17 @@ Ya habiendo decidido la tarjeta de desarrollo que se iba a utilizar para el proy
 # Desarrollo del Proyecto
 
 ## Prueba de los módulos individuales
+A continuación, se presenta los códigos y métodos usados para las pruebas de funcionamiento individuales de cada uno de los módulos antes del montaje completo del proyecto y así garantizar el correcto funcionamiento de cada uno de ellos.
 
 ### Amplificador MAX98357A (I2S)
 
 ### Lector de tarjeta MicroSD
 
 ### Joystick
+El modulo Joystick usado para este proyecto es el KY-023 que se muestra a continuacion 
+
+![image](https://uelectronics.com/wp-content/uploads/2017/06/ky-023-V9.jpg)
+
 `x = ADC(Pin(34))`
 
 ### Display LCD (I2C)
