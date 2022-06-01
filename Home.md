@@ -50,8 +50,30 @@ Anexar codigo
 
 El modulo usado en este caso es el módulo lector de memoria Micro SD Card, este modulo permite acceder a la memoria micro SD en modo SPI, las señales de control se etiquetan claramente con los nombres de las señales en dicho bus de comunicaciones. Soporta tarjetas micro SD que es la usada en este proyecto donde se almacenaran los audilibros, por esta razon es el modulo que se elige. Incluye el chip MC74VHCT125A como circuito de conversión de voltaje lógico para comunicarse a 3.3V o 5V.
 
-![micro-sd-card-module-with-level-conversion-324x324](https://user-images.githubusercontent.com/36159520/171507672-ade23dde-4a7e-458d-a834-a419060996f7.jpg)
+![modulo-lector-de-memoria-micro-sd-card](https://user-images.githubusercontent.com/36159520/171507938-6dfc81f7-b10e-4d83-a4d4-69c1d6d9b9d7.jpg)
 
+
+las conexiones correspondientes se pueden visualizar en el propio código hacia la ESP32 para realizar la respectiva prueba, el código usado es el siguiente:
+
+```python
+import os
+from machine import Pin, SoftSPI
+from sdcard import SDCard
+
+spisd = SoftSPI(-1,
+                miso=Pin(13),
+                mosi=Pin(12),
+                sck=Pin(14))
+sd = SDCard(spisd, Pin(27))
+
+print('Directory: {}'.format(os.listdir()))
+vfs=os.VfsFat(sd)
+os.mount(vfs, '/sd')
+print('Directory: {}'.format(os.listdir()))
+os.chdir('sd')
+print('Directory SD: {}'.format(os.listdir()))
+```
+considere que se hace la importacion del archivo sdcard anexo en la capertas de codigo anexas a este proyecto. con este codigo de prueba se espera que en el modulo sea capas de acceder a las subcarpetas hasta llegar al directerio de la SD donde va a mostrar el listado de los de los archivos almacenados en la tarjeta SD. 
 
 
 ### Joystick
