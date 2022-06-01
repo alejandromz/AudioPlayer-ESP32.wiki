@@ -147,6 +147,61 @@ Se espera a que el texto (hello world) sea mostrado en la pantalla del display L
 
 ### Menu a partir de jpoystick, microSD y LCD
 
+Inicialmente se realiza la integración de los módulos Joystick, LCD y Lector micro SD para la construcción de una interfaz sencilla e intuitiva para el usuario, con la estructura de un menú listado, donde se pretende mostrar en la pantalla LCD el nombre de los archivos, carpetas y subcarpetas que se encuentran almacenados en la memoria SD, y así mismo se pretende navegar por medio de la palanca del módulo Joystick, si se detecta que la palanca baja o sube, se señalara con una flecha el archivo que esta sobre seleccionado subiendo y bajando esa flecha, para un mejor entendimiento de la navegabilidad.
+
+Para esto se realiza el siguiente código donde se observa la integración de estos módulos:
+
+```python
+from time import sleep_ms, ticks_ms
+from machine import I2C, Pin
+from i2c_lcd import I2cLcd
+from machine import Pin, ADC, SoftSPI
+from time import sleep_ms
+from sdcard import SDCard
+
+x = ADC(Pin(34))
+y = ADC(Pin(35))
+
+x.atten(ADC.ATTN_11DB)
+y.atten(ADC.ATTN_11DB)
+
+sw = Pin(26, Pin.IN, Pin.PULL_UP)
+
+DEFAULT_I2C_ADDR = 0X27
+
+i2c=I2C(scl=Pin(22), sda=Pin(21), freq=400000)
+lcd = I2cLcd(i2c, DEFAULT_I2C_ADDR,2,16)
+
+threshold = 500
+directorio = ['uno', 'dos', 'tres', 'cuatro', 'cinco']
+pos = 0
+
+lcd.clear()
+lcd.putstr('{}\n{}'.format(directorio[pos],directorio[pos+1]))
+
+while True:
+    x_val = x.read()
+    y_val = y.read()
+    if y_val < threshold:
+        pos = pos-1
+        if pos<0:
+            pos=0
+    elif y_val > 4095-threshold:
+        pos = pos+1
+        if pos>len(directorio)-1:
+            pos = len(directorio)-1
+
+    lcd.clear()
+    if pos == len(directorio)-1:
+        lcd.putstr('{}\n>{}'.format(directorio[pos-1],directorio[pos]))
+    else:
+        lcd.putstr('>{}\n{}'.format(directorio[pos],directorio[pos+1]))
+    sleep_ms(300)
+    
+```
+
+Logrando el siguiente resultado:
+
 
 
 ## Desarrollo de la placa en KiKad
