@@ -48,6 +48,12 @@ Anexar codigo
 
 ### Lector de tarjeta MicroSD
 
+El modulo usado en este caso es el módulo lector de memoria Micro SD Card, este modulo permite acceder a la memoria micro SD en modo SPI, las señales de control se etiquetan claramente con los nombres de las señales en dicho bus de comunicaciones. Soporta tarjetas micro SD que es la usada en este proyecto donde se almacenaran los audilibros, por esta razon es el modulo que se elige. Incluye el chip MC74VHCT125A como circuito de conversión de voltaje lógico para comunicarse a 3.3V o 5V.
+
+![micro-sd-card-module-with-level-conversion-324x324](https://user-images.githubusercontent.com/36159520/171507672-ade23dde-4a7e-458d-a834-a419060996f7.jpg)
+
+
+
 ### Joystick
 El módulo Joystick usado para este proyecto es el KY-023 que se muestra a continuación, se hace uso de este módulo porque es el estándar comercial encontrado en la mayoría de las tiendas electrónicas además de su fácil e intuitivo uso para su posterior programación.
 
