@@ -38,9 +38,10 @@ A continuación, se presenta los códigos y métodos usados para las pruebas de 
 ### Lector de tarjeta MicroSD
 
 ### Joystick
-El módulo Joystick usado para este proyecto es el KY-023 que se muestra a continuación
+El módulo Joystick usado para este proyecto es el KY-023 que se muestra a continuación, se hace uso de este módulo porque es el estándar comercial encontrado en la mayoría de las tiendas electrónicas además de su fácil e intuitivo uso para su posterior programación.
 
-![image](https://uelectronics.com/wp-content/uploads/2017/06/ky-023-V9.jpg)
+![DUAL_AXIS_XY_JOYSTICK_MODULE_ARDUINO](https://user-images.githubusercontent.com/36159520/171501545-06c47605-cdc3-4d6f-9a52-ce5a3109c87c.jpg)
+
 
 las conexiones correspondientes se pueden visualizar en el propio código hacia la ESP32 para realizar la respectiva prueba, el código usado es el siguiente:
 
