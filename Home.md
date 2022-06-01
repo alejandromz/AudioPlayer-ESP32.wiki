@@ -124,7 +124,7 @@ Finalmente la integración de estos dos módulos queda como se ve en las siguien
 ![displayI2C](https://user-images.githubusercontent.com/36159520/171510433-993249a7-3a93-4e25-acaa-5755838ab281.jpg)
 
 
-El codigo usado para la realizacion del test de la pantalla LCD se muestra en el siguiente codigo donde tambien se puede observar los pines usados para la conexion de este modulo, nuevamente considere que se hace la importacion de los archivos lcd_api.py y i2c_lcd.py anexos tambien en la carpeta de test en los codigos.
+El código usado para la realización del test de la pantalla LCD se muestra en el siguiente código donde también se puede observar los pines usados para la conexión de este módulo, nuevamente considere que se hace la importación de los archivos lcd_api.py y i2c_lcd.py anexos también en la carpeta de test en los códigos.
 
 ```python
 from time import sleep_ms, ticks_ms
@@ -141,11 +141,13 @@ donde puede realizar las pruebas con el comando
 ```python
 lcd.putstr('hello world')
 ```
-
+Se espera a que el texto (hello world) sea mostrado en la pantalla del display LCD.
 
 ## Integración del Software
 
 ### Menu a partir de jpoystick, microSD y LCD
+
+
 
 ## Desarrollo de la placa en KiKad
 
