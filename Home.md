@@ -73,7 +73,7 @@ print('Directory: {}'.format(os.listdir()))
 os.chdir('sd')
 print('Directory SD: {}'.format(os.listdir()))
 ```
-considere que se hace la importacion del archivo sdcard anexo en la capertas de codigo anexas a este proyecto. con este codigo de prueba se espera que en el modulo sea capas de acceder a las subcarpetas hasta llegar al directerio de la SD donde va a mostrar el listado de los de los archivos almacenados en la tarjeta SD. 
+Considere que se hace la importación del archivo SdCard anexo en las carpetas de código anexas a este proyecto. con este código de prueba se espera que en el módulo sea capaz de acceder a las subcarpetas hasta llegar al directorio de la SD donde va a mostrar el listado de los de los archivos almacenados en la tarjeta SD. 
 
 
 ### Joystick
