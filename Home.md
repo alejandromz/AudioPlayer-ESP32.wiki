@@ -114,6 +114,16 @@ Esto con el fin de visualizar en el panel de ejecución los valores arrojados de
 
 ### Display LCD (I2C)
 
+Hay algunas cosas que debe considerar acerca de este módulo, pues este consiste en la unión de dos módulos distintos, el módulo serial I2C y el módulo LCD display 16x2 , esto se hace con el fin de reducir el número de pines a usar para optimizar tanto la programación como las cantidades de conexiones a usar para el uso de este módulo LCD, reduciéndolo de 16 conexiones a solamente 4 gracias al sistema de comunicación serial proporcionado por el módulo I2C que se muestra a continuación.
+
+![Modulo-I2C-LCD-2-x16-La-Casa-de-la-Banda](https://user-images.githubusercontent.com/36159520/171510225-16f253aa-c746-4613-a324-f2b796d8d2a3.jpg)
+
+Finalmente la integración de estos dos módulos queda como se ve en las siguientes imágenes:
+
+![modulo-adaptador-lcd-a-i2c](https://user-images.githubusercontent.com/36159520/171510359-8f469a0f-928b-475e-8f8d-453037ec4f5e.jpg)
+![displayI2C](https://user-images.githubusercontent.com/36159520/171510433-993249a7-3a93-4e25-acaa-5755838ab281.jpg)
+
+
 ## Integración del Software
 
 ### Menu a partir de jpoystick, microSD y LCD
