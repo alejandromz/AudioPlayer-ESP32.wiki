@@ -35,6 +35,17 @@ A continuación, se presenta los códigos y métodos usados para las pruebas de 
 
 ### Amplificador MAX98357A (I2S)
 
+En la busqueda de un modulo capaz de proporcionar la suficiente potencia para un parlante de 3W se haya el amplificador MAX98357A, se hace uso de este amplificador ya que cuenta con la potencia que se requiere para entregar al parlante ademas de la documentacion disponible que hay acerca de este modulo permite su buen entendimiento y manejo para la realizacion del proyecto, este modulo esta basado en una de las comunicaciones mas tradicionales I2S lo que facilita la codificacion en microphyton gracias a la documentacion disponible que hay hacerca de este tipo de comunicacion.
+
+![Amplificador-de-Audio-MAX98357-I2S-3W-clase-D-1](https://user-images.githubusercontent.com/36159520/171502083-83404498-9c7c-46b6-8ae9-e57624e577f0.jpg)
+
+acontinuacion se muestra el codigo implementado para la verificacion de su funcionamiento.
+
+```python
+Anexar codigo 
+```
+
+
 ### Lector de tarjeta MicroSD
 
 ### Joystick
