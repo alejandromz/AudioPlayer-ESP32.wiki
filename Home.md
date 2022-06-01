@@ -73,7 +73,7 @@ print('Directory: {}'.format(os.listdir()))
 os.chdir('sd')
 print('Directory SD: {}'.format(os.listdir()))
 ```
-Considere que se hace la importación del archivo SdCard anexo en las carpetas de código anexas a este proyecto. con este código de prueba se espera que en el módulo sea capaz de acceder a las subcarpetas hasta llegar al directorio de la SD donde va a mostrar el listado de los de los archivos almacenados en la tarjeta SD. 
+Considere que se hace la importación del archivo sdcard.py anexo en las carpetas de código anexas a este proyecto. con este código de prueba se espera que en el módulo sea capaz de acceder a las subcarpetas hasta llegar al directorio de la SD donde va a mostrar el listado de los de los archivos almacenados en la tarjeta SD. 
 
 
 ### Joystick
@@ -122,6 +122,25 @@ Finalmente la integración de estos dos módulos queda como se ve en las siguien
 
 ![modulo-adaptador-lcd-a-i2c](https://user-images.githubusercontent.com/36159520/171510359-8f469a0f-928b-475e-8f8d-453037ec4f5e.jpg)
 ![displayI2C](https://user-images.githubusercontent.com/36159520/171510433-993249a7-3a93-4e25-acaa-5755838ab281.jpg)
+
+
+El codigo usado para la realizacion del test de la pantalla LCD se muestra en el siguiente codigo donde tambien se puede observar los pines usados para la conexion de este modulo, nuevamente considere que se hace la importacion de los archivos lcd_api.py y i2c_lcd.py anexos tambien en la carpeta de test en los codigos.
+
+```python
+from time import sleep_ms, ticks_ms
+from machine import I2C, Pin
+from i2c_lcd import I2cLcd
+
+DEFAULT_I2C_ADDR = 0X27
+
+i2c=I2C(scl=Pin(22), sda=Pin(21), freq=400000)
+lcd = I2cLcd(i2c, DEFAULT_I2C_ADDR,2,16)
+```
+donde puede realizar las pruebas con el comando 
+
+```python
+lcd.putstr('hello world')
+```
 
 
 ## Integración del Software
