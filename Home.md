@@ -244,4 +244,9 @@ Finalmente el modulo elevador de voltaje usado es el XL6009E1 para su implementa
 
 ### PCB
 
+![pcb3d2](https://user-images.githubusercontent.com/36159520/171525205-25b2a018-44cd-4bdd-8be8-0091e125b651.png)
+![pcb3d](https://user-images.githubusercontent.com/36159520/171525207-1c8b5fcc-8e6e-4030-9103-8cac2d4e70fb.png)
+![huellaPCB](https://user-images.githubusercontent.com/36159520/171525208-4f95be36-1f56-4dc2-93c3-b43a72ad7987.png)
+
+
 ## Diseño de la carcasa
