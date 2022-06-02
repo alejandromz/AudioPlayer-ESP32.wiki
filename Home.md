@@ -206,7 +206,7 @@ Logrando el siguiente resultado:
 
 ## Desarrollo de la placa en KiKad
 
-En este sección se encontrara el diseño del sistema embebido por medio del programa de diseño de PCBs Kicad, en la siguiente imagen se puede observar el diseño final del esquemático donde se especifican todas las conexiones más algunos módulos que se añadieron el diseño adecuado y funcionamiento del sistema embebido.
+En esta sección se encontrara el diseño del sistema embebido por medio del programa de diseño de PCBs Kicad, en la siguiente imagen se puede observar el diseño final del esquemático donde se especifican todas las conexiones más algunos módulos que se añadieron el diseño adecuado y funcionamiento del sistema embebido.
 
 ### Esquemático
 
@@ -216,9 +216,13 @@ En este imagen se puede observar el esquemático donde se encuentran los módulo
 
 # Módulo RS232
 
-Este modulo es seleccionado e incorporado al diseño ya que el modulo ESP32 que se va a implementar en el sistema embebido es el siguiente:
+Este módulo es seleccionado e incorporado al diseño ya que el módulo ESP32 que se va a implementar en el sistema embebido es el siguiente:
 
 ![modulo-esp-wroom-32-esp32-wifi](https://user-images.githubusercontent.com/36159520/171522305-b8579198-1955-4647-af13-f5b7c0e32c3b.jpg)
+
+Como se observa no es el módulo convencional que tiene ya dispuesto los pines correspondientes para su respectiva programación, dado este inconveniente surge la necesidad de encontrar el módulo capaz de realizar la conexión con la ESP32 para incorporar el respectivo código y así poder programar el módulo ESP32, para esto se selecciona el módulo conversor USB a serial RS232 mostrado a continuación.
+
+![rs232](https://user-images.githubusercontent.com/36159520/171522733-846b1c8e-6ebc-4e48-a032-1dcc16e17c52.png)
 
 
 ### PCB
