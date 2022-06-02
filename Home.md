@@ -206,8 +206,19 @@ Logrando el siguiente resultado:
 
 ## Desarrollo de la placa en KiKad
 
+En este sección se encontrara el diseño del sistema embebido por medio del programa de diseño de PCBs Kicad, en la siguiente imagen se puede observar el diseño final del esquemático donde se especifican todas las conexiones más algunos módulos que se añadieron el diseño adecuado y funcionamiento del sistema embebido.
+
 ### Esquemático
+
 ![image](https://user-images.githubusercontent.com/37418752/169318775-b1c75b93-2909-46ce-99ac-f21472453197.png)
+
+En este imagen se puede observar el esquemático donde se encuentran los módulos ya mencionados como, el Joystick, la pantalla LCD, el amplificador Max junto con la bocina y el módulo MicroSD, además en este esquemático se incorporaron módulos y elementos adicionales para garantizar su funcionamiento de manera correcta, profundizando en ellos se encuentra, un elevador y un reductor de voltaje, 4 botones, dos leds, un módulo RS232 y un módulo de alimentación y carga para añadir una batería además de elementos adicionales como resistencias y capacitancias que se profundizará más adelante.
+
+# Módulo RS232
+
+Este modulo es seleccionado e incorporado al diseño ya que el modulo ESP32 que se va a implementar en el sistema embebido es el siguiente:
+
+![modulo-esp-wroom-32-esp32-wifi](https://user-images.githubusercontent.com/36159520/171522305-b8579198-1955-4647-af13-f5b7c0e32c3b.jpg)
 
 
 ### PCB
