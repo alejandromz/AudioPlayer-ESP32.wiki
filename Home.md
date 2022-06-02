@@ -35,10 +35,14 @@ La prueba del funcionamiento de este módulo se muestra en la sección PRUEBA DE
 
 Es necesaria la implementación de una interfaz física que permita al usuario navegar a través de las opciones proporcionadas por el sistema en conjunto con la interfaz gráfica. Para esto se tuvo en cuenta el uso de los componentes que se muestran a continuación:
 
-- Pad númerico matricial 4x5: Se consideró debido a la cantidad de opciones que ofrece, pues cuenta con un total de 20 botones que pueden ser muy útiles en la implementación de la navegación de usuario. Sin embargo su conexión es bastante compleja y su manejo puede llegar a ser poco intuitivo.
+- Pad numérico matricial 4x5: Se consideró debido a la cantidad de opciones que ofrece, pues cuenta con un total de 20 botones que pueden ser muy útiles en la implementación de la navegación de usuario. Sin embargo su conexión es bastante compleja y su manejo puede llegar a ser poco intuitivo.
 ![Pad-númerico](https://http2.mlstatic.com/D_NQ_NP_2X_969376-MCO43644477483_102020-F.webp)
 
-- Joystick KY-023:  
+- Joystick: A pesar de que este módulo es más costoso que el pad matricial, se consideró debido a que su manejo es muy intuitivo y no requiere un esfuerzo visual para navegar a través del interfaz gráfico, sin embargo, ofrece un número de opciones de manejo menor.
+
+![DUAL_AXIS_XY_JOYSTICK_MODULE_ARDUINO](https://user-images.githubusercontent.com/36159520/171501545-06c47605-cdc3-4d6f-9a52-ce5a3109c87c.jpg)
+
+En este caso se eligió el Joystick KY-023 ya que es el más común comercialmente. Debido a que el número de opciones es limitado en comparación del pad matricial, se añadieron 4 botones al interfaz físico para agregar opciones en la navegación de usuario.  
  
 
 ### Amplificador de audio
@@ -98,7 +102,7 @@ Considere que se hace la importación del archivo sdcard.py anexo en las carpeta
 ### Joystick
 El módulo Joystick usado para este proyecto es el KY-023 que se muestra a continuación, se hace uso de este módulo porque es el estándar comercial encontrado en la mayoría de las tiendas electrónicas además de su fácil e intuitivo uso para su posterior programación.
 
-![DUAL_AXIS_XY_JOYSTICK_MODULE_ARDUINO](https://user-images.githubusercontent.com/36159520/171501545-06c47605-cdc3-4d6f-9a52-ce5a3109c87c.jpg)
+
 
 
 las conexiones correspondientes se pueden visualizar en el propio código hacia la ESP32 para realizar la respectiva prueba, el código usado es el siguiente:
