@@ -244,9 +244,15 @@ Finalmente el modulo elevador de voltaje usado es el XL6009E1 para su implementa
 
 ### PCB
 
+En el diseño de la PCB fue necesario realizar el diseño de las huellas de cada uno de los elementos a excepción de los leds, los capacitores y resistencias y la ESP32, luego de la integración de los módulos en una placa de 10cmx10cm con sus debidas conexiones y diseño de los caminos se obtiene el siguiente resultado
+
+![huellaPCB](https://user-images.githubusercontent.com/36159520/171525208-4f95be36-1f56-4dc2-93c3-b43a72ad7987.png)
+
+para un mejor entendimiento se muestra su modelación en 3D:
+
 ![pcb3d2](https://user-images.githubusercontent.com/36159520/171525205-25b2a018-44cd-4bdd-8be8-0091e125b651.png)
 ![pcb3d](https://user-images.githubusercontent.com/36159520/171525207-1c8b5fcc-8e6e-4030-9103-8cac2d4e70fb.png)
-![huellaPCB](https://user-images.githubusercontent.com/36159520/171525208-4f95be36-1f56-4dc2-93c3-b43a72ad7987.png)
+
 
 
 ## Diseño de la carcasa
