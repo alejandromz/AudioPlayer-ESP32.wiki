@@ -224,7 +224,14 @@ Como se observa no es el módulo convencional que tiene ya dispuesto los pines c
 
 ![rs232](https://user-images.githubusercontent.com/36159520/171522733-846b1c8e-6ebc-4e48-a032-1dcc16e17c52.png)
 
+# Alimentación del sistema embebido
 
+En la parte superior derecha se puede observar toda la sección de alimentación de este sistema embebido, donde se encuentra el módulo de alimentación Tp4056 USB que se muestra en la siguiente imagen.
+
+![Modulo-Cargador-Batería-de-LiPo-1A-Micro-Usb-5V-1](https://user-images.githubusercontent.com/36159520/171523591-477ddf49-f5d3-4cf8-9464-0a1d59a610fb.jpg)
+
+Como se observa cuenta con las salidas B- y B+ correspondientes a las conexiones de la batería y las salidas out- y out+ que se dirigen al sistema embebido para su respectiva alimentación.
+ 
 ### PCB
 
 ## Diseño de la carcasa
