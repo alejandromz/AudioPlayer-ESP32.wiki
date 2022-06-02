@@ -17,7 +17,7 @@ El microcontrolador escogido fue la ESP32, específicamente el módulo ESP32-WRO
 Ya habiendo decidido la tarjeta de desarrollo que se iba a utilizar para el proyecto, el siguiente paso fue determinar el lenguaje de programación en el cual lo íbamos a desarrollar. Para tomar esta decisión la primera consideración que se tomó fue que el lenguaje fuera compatible con la ESP32. Afortunadamente, otro de los puntos fuertes de esta tarjeta es que su arquitectura es compatible con muchos lenguajes de programación. La decisión final de que lenguaje utilizar fue entre C++, Micropython, eLua y Zephyr OS. Todos estos lenguajes presentan algunas ventajas clave, sin embargo, la decisión final fue hacer el desarrollo del proyecto en Micropython (_Marzo 29_). Esta decisión fue justificada por tres factores clave: primero, tomamos en consideración el hecho de que Python es un lenguaje de código abierto muy popular, del cual se pueden encontrar miles de librerías libres con una muy buena documentación, segundo, Python también es conocido por tener mucha facilidad para acceder a recursos web, punto clave para lo que queríamos lograr con el proyecto y tercero es el hecho de que múltiples integrantes del equipo ya tenían experiencia previa con este lenguaje.
 
 ## Hardware
-Los componentes necesarios para el funcionamiento del Audio Player son los siguientes:  
+Los periféricos mínimos necesarios para el correcto funcionamiento del Audio Player son los siguientes:  
 
 ### Interfaz Gráfica
 Es necesaria la implementación de una interfaz gráfica para proporcionar un entorno visual sencillo que permita al usuario obtener la información y las acciones disponibles del sistema. Para esto se consideraron dos tipos de displays, un LCD y un Oled. En este caso se escogió el display LCD 16x2 ya que su costo es menor y además, junto con un módulo de comunicación serial I2C permite reducir los pines de conexión de 16 a solamente 4; en la siguiente imagen se muestra el módulo I2C utilizado:
@@ -56,9 +56,16 @@ El código realizado para la prueba del módulo se muestra en la sección PRUEBA
 
 ### Almacenamiento externo
 
+En un principio se considera el uso de un almacenamiento externo para el almacenamiento de los audio libros que serán reproducidos posteriormente por el AudioPlayer, por lo tanto se utiliza un módulo lector de memoria Micro SD card, el cual permite el acceso a una memoria mucro SD por medio de comunicación SPI (en el módulo las señales de control están claramente etiquetadas). El módulo incluye un chip MC74VHCT125A como circuito de conversión de voltaje lógico para comunicarse a 3.3V o 5V.
 
+![modulo-lector-de-memoria-micro-sd-card](https://user-images.githubusercontent.com/36159520/171507938-6dfc81f7-b10e-4d83-a4d4-69c1d6d9b9d7.jpg)
+
+El código realizado para la prueba del módulo se muestra en la sección PRUEBA DE MODULOS INDIVIDUALES.
 
 ### Alimentación
+
+
+
 
 # Desarrollo del Proyecto
 
@@ -81,7 +88,7 @@ Anexar codigo
 
 El modulo usado en este caso es el módulo lector de memoria Micro SD Card, este modulo permite acceder a la memoria micro SD en modo SPI, las señales de control se etiquetan claramente con los nombres de las señales en dicho bus de comunicaciones. Soporta tarjetas micro SD que es la usada en este proyecto donde se almacenaran los audiolibros, por esta razón es el modulo que se elige. Incluye el chip MC74VHCT125A como circuito de conversión de voltaje lógico para comunicarse a 3.3V o 5V.
 
-![modulo-lector-de-memoria-micro-sd-card](https://user-images.githubusercontent.com/36159520/171507938-6dfc81f7-b10e-4d83-a4d4-69c1d6d9b9d7.jpg)
+
 
 
 las conexiones correspondientes se pueden visualizar en el propio código hacia la ESP32 para realizar la respectiva prueba, el código usado es el siguiente:
