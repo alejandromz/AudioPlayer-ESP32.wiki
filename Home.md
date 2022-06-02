@@ -17,8 +17,19 @@ El microcontrolador escogido fue la ESP32, específicamente el módulo ESP32-WRO
 Ya habiendo decidido la tarjeta de desarrollo que se iba a utilizar para el proyecto, el siguiente paso fue determinar el lenguaje de programación en el cual lo íbamos a desarrollar. Para tomar esta decisión la primera consideración que se tomó fue que el lenguaje fuera compatible con la ESP32. Afortunadamente, otro de los puntos fuertes de esta tarjeta es que su arquitectura es compatible con muchos lenguajes de programación. La decisión final de que lenguaje utilizar fue entre C++, Micropython, eLua y Zephyr OS. Todos estos lenguajes presentan algunas ventajas clave, sin embargo, la decisión final fue hacer el desarrollo del proyecto en Micropython (_Marzo 29_). Esta decisión fue justificada por tres factores clave: primero, tomamos en consideración el hecho de que Python es un lenguaje de código abierto muy popular, del cual se pueden encontrar miles de librerías libres con una muy buena documentación, segundo, Python también es conocido por tener mucha facilidad para acceder a recursos web, punto clave para lo que queríamos lograr con el proyecto y tercero es el hecho de que múltiples integrantes del equipo ya tenían experiencia previa con este lenguaje.
 
 ## Hardware
+Los componentes necesarios para el funcionamiento del Audio Player son los siguientes:  
 
 ### Interfaz Gráfica
+Es necesaria la implementación de una interfaz gráfica para proporcionar un entorno visual sencillo que permita al usuario obtener la información y las acciones disponibles del sistema embebido. Para esto se consideraron dos tipos de displays, un LCD y un Oled. En este caso se escogió el display LCD 16x2 ya que su costo es menor y además, junto con un módulo de comunicación serial I2C permite reducir los pines de conexión de 16 a solamente 4; en la siguiente imagen se muestra el módulo I2C utilizado:
+
+![Modulo-I2C-LCD-2-x16-La-Casa-de-la-Banda](https://user-images.githubusercontent.com/36159520/171510225-16f253aa-c746-4613-a324-f2b796d8d2a3.jpg)
+
+La integración del display LCD y el módulo de comunicación serial para reducir el número de conexiones se muestra en la siguiente imagen:
+
+![modulo-adaptador-lcd-a-i2c](https://user-images.githubusercontent.com/36159520/171510359-8f469a0f-928b-475e-8f8d-453037ec4f5e.jpg)
+![displayI2C](https://user-images.githubusercontent.com/36159520/171510433-993249a7-3a93-4e25-acaa-5755838ab281.jpg)
+
+El código utilizado para su implementación y su respectiva explicación se encuentra en la sección de DESARROLLO DE PROYECTO.
 
 ### Interfaz Física
 
@@ -48,7 +59,7 @@ Anexar codigo
 
 ### Lector de tarjeta MicroSD
 
-El modulo usado en este caso es el módulo lector de memoria Micro SD Card, este modulo permite acceder a la memoria micro SD en modo SPI, las señales de control se etiquetan claramente con los nombres de las señales en dicho bus de comunicaciones. Soporta tarjetas micro SD que es la usada en este proyecto donde se almacenaran los audilibros, por esta razon es el modulo que se elige. Incluye el chip MC74VHCT125A como circuito de conversión de voltaje lógico para comunicarse a 3.3V o 5V.
+El modulo usado en este caso es el módulo lector de memoria Micro SD Card, este modulo permite acceder a la memoria micro SD en modo SPI, las señales de control se etiquetan claramente con los nombres de las señales en dicho bus de comunicaciones. Soporta tarjetas micro SD que es la usada en este proyecto donde se almacenaran los audiolibros, por esta razón es el modulo que se elige. Incluye el chip MC74VHCT125A como circuito de conversión de voltaje lógico para comunicarse a 3.3V o 5V.
 
 ![modulo-lector-de-memoria-micro-sd-card](https://user-images.githubusercontent.com/36159520/171507938-6dfc81f7-b10e-4d83-a4d4-69c1d6d9b9d7.jpg)
 
@@ -116,12 +127,6 @@ Esto con el fin de visualizar en el panel de ejecución los valores arrojados de
 
 Hay algunas cosas que debe considerar acerca de este módulo, pues este consiste en la unión de dos módulos distintos, el módulo serial I2C y el módulo LCD display 16x2 , esto se hace con el fin de reducir el número de pines a usar para optimizar tanto la programación como las cantidades de conexiones a usar para el uso de este módulo LCD, reduciéndolo de 16 conexiones a solamente 4 gracias al sistema de comunicación serial proporcionado por el módulo I2C que se muestra a continuación.
 
-![Modulo-I2C-LCD-2-x16-La-Casa-de-la-Banda](https://user-images.githubusercontent.com/36159520/171510225-16f253aa-c746-4613-a324-f2b796d8d2a3.jpg)
-
-Finalmente la integración de estos dos módulos queda como se ve en las siguientes imágenes:
-
-![modulo-adaptador-lcd-a-i2c](https://user-images.githubusercontent.com/36159520/171510359-8f469a0f-928b-475e-8f8d-453037ec4f5e.jpg)
-![displayI2C](https://user-images.githubusercontent.com/36159520/171510433-993249a7-3a93-4e25-acaa-5755838ab281.jpg)
 
 
 El código usado para la realización del test de la pantalla LCD se muestra en el siguiente código donde también se puede observar los pines usados para la conexión de este módulo, nuevamente considere que se hace la importación de los archivos lcd_api.py y i2c_lcd.py anexos también en la carpeta de test en los códigos.
