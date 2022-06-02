@@ -42,12 +42,21 @@ Es necesaria la implementación de una interfaz física que permita al usuario n
 
 ![DUAL_AXIS_XY_JOYSTICK_MODULE_ARDUINO](https://user-images.githubusercontent.com/36159520/171501545-06c47605-cdc3-4d6f-9a52-ce5a3109c87c.jpg)
 
-En este caso se eligió el Joystick KY-023 ya que es el más común comercialmente. Debido a que el número de opciones es limitado en comparación del pad matricial, se añadieron 4 botones al interfaz físico para agregar opciones en la navegación de usuario.  
+En este caso se eligió el Joystick KY-023 ya que es el más común comercialmente. Debido a que el número de opciones es limitado en comparación al pad matricial, se añadieron 4 botones al interfaz físico para agregar opciones en la navegación de usuario.  La prueba del módulo del Joystick se muestra en la sección PRUEBA DE MODULOS INDIVIDUALES.
  
 
 ### Amplificador de audio
+El proyecto está basado en la reproducción de audio, por lo tanto es necesario implementar un módulo capaz de amplificar las señales de audio y de entregar la potencia necesaria para los altavoces o parlantes. Por proyectos anteriores se contaba con un parlante de 3W, por lo cual se consideraron los amplificadores TDA7266, LM386 y HXJ8002 los cuales cuentan con características similares, así que los tres podrían ser implementados en el proyecto. Sin embargo, en la búsqueda del amplificador se encontró el módulo MAX98357A basado en la comunicación I2S, lo cual facilita la codificación en Micropython y también es capaz de proporcionar la potencia necesaria, además, gracias a la cantidad de documentación que hay disponible su implementación es bastante sencilla. Por lo anterior se escoge el módulo MAX98357A, el cual se muestra a continuación:
+
+
+![Amplificador-de-Audio-MAX98357-I2S-3W-clase-D-1](https://user-images.githubusercontent.com/36159520/171502083-83404498-9c7c-46b6-8ae9-e57624e577f0.jpg)
+
+El código realizado para la prueba del módulo se muestra en la sección PRUEBA DE MODULOS INDIVIDUALES.
+
 
 ### Almacenamiento externo
+
+
 
 ### Alimentación
 
@@ -60,7 +69,6 @@ A continuación, se presenta los códigos y métodos usados para las pruebas de 
 
 En la búsqueda de un módulo capaz de proporcionar la suficiente potencia para un parlante de 3W se haya el amplificador MAX98357A, se hace uso de este amplificador ya que cuenta con la potencia que se requiere para entregar al parlante además de la documentación disponible que hay acerca de este módulo permite su buen entendimiento y manejo para la realización del proyecto, este módulo está basado en una de las comunicaciones más tradicionales I2S lo que facilita la codificación en Microphyton gracias a la documentación disponible que hay acerca de este tipo de comunicación.
 
-![Amplificador-de-Audio-MAX98357-I2S-3W-clase-D-1](https://user-images.githubusercontent.com/36159520/171502083-83404498-9c7c-46b6-8ae9-e57624e577f0.jpg)
 
 A continuación, se muestra el código implementado para la verificación de su funcionamiento.
 
