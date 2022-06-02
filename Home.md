@@ -36,6 +36,7 @@ La prueba del funcionamiento de este módulo se muestra en la sección PRUEBA DE
 Es necesaria la implementación de una interfaz física que permita al usuario navegar a través de las opciones proporcionadas por el sistema en conjunto con la interfaz gráfica. Para esto se tuvo en cuenta el uso de los componentes que se muestran a continuación:
 
 - Pad númerico matricial 4x5: Se consideró debido a la cantidad de opciones que ofrece, pues cuenta con un total de 20 botones que pueden ser muy útiles en la implementación de la navegación de usuario. Sin embargo su conexión es bastante compleja y su manejo puede llegar a ser poco intuitivo.
+![Pad-númerico](https://http2.mlstatic.com/D_NQ_NP_2X_969376-MCO43644477483_102020-F.webp)
 
 - Joystick KY-023:  
  
