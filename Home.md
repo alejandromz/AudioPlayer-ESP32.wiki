@@ -20,7 +20,7 @@ Ya habiendo decidido la tarjeta de desarrollo que se iba a utilizar para el proy
 Los componentes necesarios para el funcionamiento del Audio Player son los siguientes:  
 
 ### Interfaz Gráfica
-Es necesaria la implementación de una interfaz gráfica para proporcionar un entorno visual sencillo que permita al usuario obtener la información y las acciones disponibles del sistema embebido. Para esto se consideraron dos tipos de displays, un LCD y un Oled. En este caso se escogió el display LCD 16x2 ya que su costo es menor y además, junto con un módulo de comunicación serial I2C permite reducir los pines de conexión de 16 a solamente 4; en la siguiente imagen se muestra el módulo I2C utilizado:
+Es necesaria la implementación de una interfaz gráfica para proporcionar un entorno visual sencillo que permita al usuario obtener la información y las acciones disponibles del sistema. Para esto se consideraron dos tipos de displays, un LCD y un Oled. En este caso se escogió el display LCD 16x2 ya que su costo es menor y además, junto con un módulo de comunicación serial I2C permite reducir los pines de conexión de 16 a solamente 4; en la siguiente imagen se muestra el módulo I2C utilizado:
 
 ![Modulo-I2C-LCD-2-x16-La-Casa-de-la-Banda](https://user-images.githubusercontent.com/36159520/171510225-16f253aa-c746-4613-a324-f2b796d8d2a3.jpg)
 
@@ -29,9 +29,16 @@ La integración del display LCD y el módulo de comunicación serial para reduci
 ![modulo-adaptador-lcd-a-i2c](https://user-images.githubusercontent.com/36159520/171510359-8f469a0f-928b-475e-8f8d-453037ec4f5e.jpg)
 ![displayI2C](https://user-images.githubusercontent.com/36159520/171510433-993249a7-3a93-4e25-acaa-5755838ab281.jpg)
 
-El código utilizado para su implementación y su respectiva explicación se encuentra en la sección de DESARROLLO DE PROYECTO.
+La prueba del funcionamiento de este módulo se muestra en la sección PRUEBA DE MODULOS INDIVIDUALES.
 
 ### Interfaz Física
+
+Es necesaria la implementación de una interfaz física que permita al usuario navegar a través de las opciones proporcionadas por el sistema en conjunto con la interfaz gráfica. Para esto se tuvo en cuenta el uso de los componentes que se muestran a continuación:
+
+-Pad númerico matricial 4x5: Se consideró debido a la cantidad de opciones que ofrece, pues cuenta con un total de 20 botones que pueden ser muy útiles en la implementación de la navegación de usuario. Sin embargo su conexión es bastante compleja y su manejo puede llegar a ser poco intuitivo.
+
+- Joystick KY-023:  
+ 
 
 ### Amplificador de audio
 
