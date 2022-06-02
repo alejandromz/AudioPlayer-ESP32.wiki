@@ -231,7 +231,17 @@ En la parte superior derecha se puede observar toda la sección de alimentación
 ![Modulo-Cargador-Batería-de-LiPo-1A-Micro-Usb-5V-1](https://user-images.githubusercontent.com/36159520/171523591-477ddf49-f5d3-4cf8-9464-0a1d59a610fb.jpg)
 
 Como se observa cuenta con las salidas B- y B+ correspondientes a las conexiones de la batería y las salidas out- y out+ que se dirigen al sistema embebido para su respectiva alimentación.
- 
+
+Otros módulos reguladores de voltaje son usados para la alimentación de los diferentes módulos mencionados, estos son necesarios debido a que la batería usada tiene un voltaje de salida de 3.7V aproximadamente y los módulos mencionados anteriormente trabajan a 3.3V o a 5V, por lo que es necesario elevar o reducir el voltaje de salida de la batería a cada módulo con su valor correspondiente de alimentación distribuido en el sistema embebido.
+
+El módulo reductor de voltaje es el LM2596 que es presentado a continuación:
+
+![LM2596-Reductor-de-voltaje-DC-DC](https://user-images.githubusercontent.com/36159520/171524264-5bb4aefd-01e5-4b9d-9129-bea265bf6695.jpg)
+
+Finalmente el modulo elevador de voltaje usado es el XL6009E1 para su implementación que es el siguiente:
+
+![elevador_voltaje_dagoppi](https://user-images.githubusercontent.com/36159520/171524465-5d137cf3-7120-4432-ae12-6cc93e45bb20.jpg)
+
 ### PCB
 
 ## Diseño de la carcasa
