@@ -64,7 +64,21 @@ El código realizado para la prueba del módulo se muestra en la sección PRUEBA
 
 ### Alimentación
 
+Se considera el módulo de alimentación Tp4056 USB que se muestra en la siguiente imagen.
 
+![Modulo-Cargador-Batería-de-LiPo-1A-Micro-Usb-5V-1](https://user-images.githubusercontent.com/36159520/171523591-477ddf49-f5d3-4cf8-9464-0a1d59a610fb.jpg)
+
+Como se observa cuenta una entrada USB micro A, con las salidas B- y B+ correspondientes a las conexiones de la batería y las salidas out- y out+ que se dirigen al sistema embebido para su respectiva alimentación. También, se hace uso de módulos reguladores de voltaje, estos son necesarios debido a que la batería usada tiene un voltaje de salida de 3.7V aproximadamente y los componentes mencionados anteriormente trabajan a 3.3V o a 5V, por lo que es necesario elevar o reducir el voltaje de salida de la batería según corresponda.
+
+El módulo reductor de voltaje es el LM2596 que es presentado a continuación:
+
+![LM2596-Reductor-de-voltaje-DC-DC](https://user-images.githubusercontent.com/36159520/171524264-5bb4aefd-01e5-4b9d-9129-bea265bf6695.jpg)
+
+Finalmente el módulo elevador de voltaje usado es el XL6009E1:
+
+![elevador_voltaje_dagoppi](https://user-images.githubusercontent.com/36159520/171524465-5d137cf3-7120-4432-ae12-6cc93e45bb20.jpg)
+
+Los anteriores módulos fueron elegidos porque sus características son apropiadas para el proyecto y tienen gran disponibilidad en el mercado.
 
 
 # Desarrollo del Proyecto
@@ -73,8 +87,6 @@ El código realizado para la prueba del módulo se muestra en la sección PRUEBA
 A continuación, se presenta los códigos y métodos usados para las pruebas de funcionamiento individuales de cada uno de los módulos antes del montaje completo del proyecto y así garantizar el correcto funcionamiento de cada uno de ellos.
 
 ### Amplificador MAX98357A (I2S)
-
-En la búsqueda de un módulo capaz de proporcionar la suficiente potencia para un parlante de 3W se haya el amplificador MAX98357A, se hace uso de este amplificador ya que cuenta con la potencia que se requiere para entregar al parlante además de la documentación disponible que hay acerca de este módulo permite su buen entendimiento y manejo para la realización del proyecto, este módulo está basado en una de las comunicaciones más tradicionales I2S lo que facilita la codificación en Microphyton gracias a la documentación disponible que hay acerca de este tipo de comunicación.
 
 
 A continuación, se muestra el código implementado para la verificación de su funcionamiento.
@@ -86,12 +98,8 @@ Anexar codigo
 
 ### Lector de tarjeta MicroSD
 
-El modulo usado en este caso es el módulo lector de memoria Micro SD Card, este modulo permite acceder a la memoria micro SD en modo SPI, las señales de control se etiquetan claramente con los nombres de las señales en dicho bus de comunicaciones. Soporta tarjetas micro SD que es la usada en este proyecto donde se almacenaran los audiolibros, por esta razón es el modulo que se elige. Incluye el chip MC74VHCT125A como circuito de conversión de voltaje lógico para comunicarse a 3.3V o 5V.
 
-
-
-
-las conexiones correspondientes se pueden visualizar en el propio código hacia la ESP32 para realizar la respectiva prueba, el código usado es el siguiente:
+Las conexiones correspondientes se pueden visualizar en el propio código hacia la ESP32 para realizar la respectiva prueba, el código usado es el siguiente:
 
 ```python
 import os
@@ -111,16 +119,11 @@ print('Directory: {}'.format(os.listdir()))
 os.chdir('sd')
 print('Directory SD: {}'.format(os.listdir()))
 ```
-Considere que se hace la importación del archivo sdcard.py anexo en las carpetas de código anexas a este proyecto. con este código de prueba se espera que en el módulo sea capaz de acceder a las subcarpetas hasta llegar al directorio de la SD donde va a mostrar el listado de los de los archivos almacenados en la tarjeta SD. 
+Considere que se hace la importación del archivo sdcard.py anexo en las carpetas de código anexas a este proyecto. con este código de prueba se espera que el módulo sea capaz de acceder a las subcarpetas hasta llegar al directorio de la SD donde se va a mostrar el listado de los archivos almacenados en la tarjeta SD. 
 
 
 ### Joystick
-El módulo Joystick usado para este proyecto es el KY-023 que se muestra a continuación, se hace uso de este módulo porque es el estándar comercial encontrado en la mayoría de las tiendas electrónicas además de su fácil e intuitivo uso para su posterior programación.
-
-
-
-
-las conexiones correspondientes se pueden visualizar en el propio código hacia la ESP32 para realizar la respectiva prueba, el código usado es el siguiente:
+Las conexiones correspondientes se pueden visualizar en el propio código hacia la ESP32 para realizar la respectiva prueba, el código usado es el siguiente:
 
 ```python
 from machine import Pin, ADC
@@ -144,18 +147,13 @@ while True:
 
 ```
 
-Esto con el fin de visualizar en el panel de ejecución los valores arrojados de cada pin en el eje X y el eje Y, a su vez del valor correspondiente a el pin de el botón sw, el cual tendrá un valor de 1 (uno) al no oprimirlo y un valor de 0 (cero) al oprimirlo, con respecto a los valores observados de los ejes X y Y se espera observar que valores sean los que se ven nombrados como PinDig en la siguiente imagen al mover el Joystick hacia las direcciones indicadas.
+Esto con el fin de visualizar en el panel de ejecución los valores arrojados de cada pin en el eje X y el eje Y, a su vez del valor correspondiente a el pin del botón sw, el cual tendrá un valor de 1 (uno) al no oprimirlo y un valor de 0 (cero) al oprimirlo. Con respecto a los valores de los ejes X y Y se espera observar que valores sean los que se ven nombrados como PinDig en la siguiente imagen al mover el Joystick hacia las direcciones indicadas.
 
 ![pindig](https://user-images.githubusercontent.com/36159520/171506510-b0ed2d72-1b74-420d-9f19-7df3282c9f28.png)
 
 
 
 ### Display LCD (I2C)
-
-Hay algunas cosas que debe considerar acerca de este módulo, pues este consiste en la unión de dos módulos distintos, el módulo serial I2C y el módulo LCD display 16x2 , esto se hace con el fin de reducir el número de pines a usar para optimizar tanto la programación como las cantidades de conexiones a usar para el uso de este módulo LCD, reduciéndolo de 16 conexiones a solamente 4 gracias al sistema de comunicación serial proporcionado por el módulo I2C que se muestra a continuación.
-
-
-
 El código usado para la realización del test de la pantalla LCD se muestra en el siguiente código donde también se puede observar los pines usados para la conexión de este módulo, nuevamente considere que se hace la importación de los archivos lcd_api.py y i2c_lcd.py anexos también en la carpeta de test en los códigos.
 
 ```python
@@ -168,7 +166,7 @@ DEFAULT_I2C_ADDR = 0X27
 i2c=I2C(scl=Pin(22), sda=Pin(21), freq=400000)
 lcd = I2cLcd(i2c, DEFAULT_I2C_ADDR,2,16)
 ```
-donde puede realizar las pruebas con el comando 
+Donde puede realizar las pruebas con el siguiente comando: 
 
 ```python
 lcd.putstr('hello world')
@@ -177,7 +175,7 @@ Se espera a que el texto (hello world) sea mostrado en la pantalla del display L
 
 ## Integración del Software
 
-### Menu a partir de jpoystick, microSD y LCD
+### Menú a partir de joystick, microSD y LCD.
 
 Inicialmente se realiza la integración de los módulos Joystick, LCD y Lector micro SD para la construcción de una interfaz sencilla e intuitiva para el usuario, con la estructura de un menú listado, donde se pretende mostrar en la pantalla LCD el nombre de los archivos, carpetas y subcarpetas que se encuentran almacenados en la memoria SD, y así mismo se pretende navegar por medio de la palanca del módulo Joystick, si se detecta que la palanca baja o sube, se señalara con una flecha el archivo que esta sobre seleccionado subiendo y bajando esa flecha, para un mejor entendimiento de la navegabilidad.
 
@@ -238,13 +236,14 @@ Logrando el siguiente resultado:
 
 ## Desarrollo de la placa en KiKad
 
-En esta sección se encontrara el diseño del sistema embebido por medio del programa de diseño de PCBs Kicad, en la siguiente imagen se puede observar el diseño final del esquemático donde se especifican todas las conexiones más algunos módulos que se añadieron el diseño adecuado y funcionamiento del sistema embebido.
+En esta sección se encuentra el diseño del sistema embebido por medio del programa de diseño de PCBs Kicad. En la siguiente imagen se puede observar el diseño final del esquemático donde se especifican todas las conexiones y se observa el posicionmiento de todos los módulos de acuerdo a 
+las normas de diseño IPC.
 
 ### Esquemático
 
 ![image](https://user-images.githubusercontent.com/37418752/169318775-b1c75b93-2909-46ce-99ac-f21472453197.png)
 
-En este imagen se puede observar el esquemático donde se encuentran los módulos ya mencionados como, el Joystick, la pantalla LCD, el amplificador Max junto con la bocina y el módulo MicroSD, además en este esquemático se incorporaron módulos y elementos adicionales para garantizar su funcionamiento de manera correcta, profundizando en ellos se encuentra, un elevador y un reductor de voltaje, 4 botones, dos leds, un módulo RS232 y un módulo de alimentación y carga para añadir una batería además de elementos adicionales como resistencias y capacitancias que se profundizará más adelante.
+En este imagen se puede observar el esquemático donde se encuentran los módulos ya mencionados como, el Joystick, la pantalla LCD, el amplificador Max junto con la bocina y el módulo MicroSD, además en este esquemático se incorporaron módulos y elementos adicionales para garantizar su funcionamiento de manera correcta, profundizando en ellos se encuentra, un elevador y un reductor de voltaje, 4 botones, dos leds, un módulo RS232 y un módulo de alimentación y carga para añadir una batería además de elementos adicionales como resistencias y capacitancias que se profundizarán más adelante.
 
 # Módulo RS232
 
@@ -255,24 +254,6 @@ Este módulo es seleccionado e incorporado al diseño ya que el módulo ESP32 qu
 Como se observa no es el módulo convencional que tiene ya dispuesto los pines correspondientes para su respectiva programación, dado este inconveniente surge la necesidad de encontrar el módulo capaz de realizar la conexión con la ESP32 para incorporar el respectivo código y así poder programar el módulo ESP32, para esto se selecciona el módulo conversor USB a serial RS232 mostrado a continuación.
 
 ![rs232](https://user-images.githubusercontent.com/36159520/171522733-846b1c8e-6ebc-4e48-a032-1dcc16e17c52.png)
-
-# Alimentación del sistema embebido
-
-En la parte superior derecha se puede observar toda la sección de alimentación de este sistema embebido, donde se encuentra el módulo de alimentación Tp4056 USB que se muestra en la siguiente imagen.
-
-![Modulo-Cargador-Batería-de-LiPo-1A-Micro-Usb-5V-1](https://user-images.githubusercontent.com/36159520/171523591-477ddf49-f5d3-4cf8-9464-0a1d59a610fb.jpg)
-
-Como se observa cuenta con las salidas B- y B+ correspondientes a las conexiones de la batería y las salidas out- y out+ que se dirigen al sistema embebido para su respectiva alimentación.
-
-Otros módulos reguladores de voltaje son usados para la alimentación de los diferentes módulos mencionados, estos son necesarios debido a que la batería usada tiene un voltaje de salida de 3.7V aproximadamente y los módulos mencionados anteriormente trabajan a 3.3V o a 5V, por lo que es necesario elevar o reducir el voltaje de salida de la batería a cada módulo con su valor correspondiente de alimentación distribuido en el sistema embebido.
-
-El módulo reductor de voltaje es el LM2596 que es presentado a continuación:
-
-![LM2596-Reductor-de-voltaje-DC-DC](https://user-images.githubusercontent.com/36159520/171524264-5bb4aefd-01e5-4b9d-9129-bea265bf6695.jpg)
-
-Finalmente el modulo elevador de voltaje usado es el XL6009E1 para su implementación que es el siguiente:
-
-![elevador_voltaje_dagoppi](https://user-images.githubusercontent.com/36159520/171524465-5d137cf3-7120-4432-ae12-6cc93e45bb20.jpg)
 
 ### PCB
 
