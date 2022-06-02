@@ -42,7 +42,7 @@ Es necesaria la implementación de una interfaz física que permita al usuario n
 
 ![DUAL_AXIS_XY_JOYSTICK_MODULE_ARDUINO](https://user-images.githubusercontent.com/36159520/171501545-06c47605-cdc3-4d6f-9a52-ce5a3109c87c.jpg)
 
-En este caso se eligió el Joystick KY-023 ya que es el más común comercialmente. Debido a que el número de opciones es limitado en comparación al pad matricial, se añadieron 4 botones al interfaz físico para agregar opciones en la navegación de usuario.  La prueba del módulo del Joystick se muestra en la sección PRUEBA DE MODULOS INDIVIDUALES.
+En este caso se eligió el Joystick KY-023 ya que es el más común comercialmente. Debido a que el número de opciones es limitado en comparación al pad matricial, se añadieron 2 botones al interfaz físico para agregar opciones en la navegación de usuario y otros dos botones para facilitar el encendido y apagado del sistema. La prueba del módulo del Joystick se muestra en la sección PRUEBA DE MODULOS INDIVIDUALES.
  
 
 ### Amplificador de audio
@@ -79,6 +79,16 @@ Finalmente el módulo elevador de voltaje usado es el XL6009E1:
 ![elevador_voltaje_dagoppi](https://user-images.githubusercontent.com/36159520/171524465-5d137cf3-7120-4432-ae12-6cc93e45bb20.jpg)
 
 Los anteriores módulos fueron elegidos porque sus características son apropiadas para el proyecto y tienen gran disponibilidad en el mercado.
+
+# Módulo RS232
+
+Este módulo es seleccionado e incorporado al diseño ya que el módulo ESP32 que se va a implementar en el sistema embebido es el siguiente:
+
+![modulo-esp-wroom-32-esp32-wifi](https://user-images.githubusercontent.com/36159520/171522305-b8579198-1955-4647-af13-f5b7c0e32c3b.jpg)
+
+Como se observa, no es el módulo convencional que tiene ya dispuestos los pines correspondientes para su respectiva programación, dado este inconveniente surge la necesidad de encontrar el módulo capaz de realizar la conexión con la ESP32 para incorporar el respectivo código y así poder programar el módulo ESP32, para esto se selecciona el módulo conversor USB a serial RS232 mostrado a continuación:
+
+![rs232](https://user-images.githubusercontent.com/36159520/171522733-846b1c8e-6ebc-4e48-a032-1dcc16e17c52.png)
 
 
 # Desarrollo del Proyecto
@@ -236,24 +246,13 @@ Logrando el siguiente resultado:
 
 ## Desarrollo de la placa en KiKad
 
-En esta sección se encuentra el diseño del sistema embebido por medio del programa de diseño de PCBs Kicad. En la siguiente imagen se puede observar el diseño final del esquemático donde se especifican todas las conexiones y se observa el posicionmiento de todos los módulos de acuerdo a 
-las normas de diseño IPC.
+En esta sección se encuentra el diseño del sistema embebido por medio del programa de diseño de PCBs Kicad. En la siguiente imagen se puede observar el diseño final del esquemático donde se especifican todas las conexiones.
 
 ### Esquemático
 
 ![image](https://user-images.githubusercontent.com/37418752/169318775-b1c75b93-2909-46ce-99ac-f21472453197.png)
 
-En este imagen se puede observar el esquemático donde se encuentran los módulos ya mencionados como, el Joystick, la pantalla LCD, el amplificador Max junto con la bocina y el módulo MicroSD, además en este esquemático se incorporaron módulos y elementos adicionales para garantizar su funcionamiento de manera correcta, profundizando en ellos se encuentra, un elevador y un reductor de voltaje, 4 botones, dos leds, un módulo RS232 y un módulo de alimentación y carga para añadir una batería además de elementos adicionales como resistencias y capacitancias que se profundizarán más adelante.
-
-# Módulo RS232
-
-Este módulo es seleccionado e incorporado al diseño ya que el módulo ESP32 que se va a implementar en el sistema embebido es el siguiente:
-
-![modulo-esp-wroom-32-esp32-wifi](https://user-images.githubusercontent.com/36159520/171522305-b8579198-1955-4647-af13-f5b7c0e32c3b.jpg)
-
-Como se observa no es el módulo convencional que tiene ya dispuesto los pines correspondientes para su respectiva programación, dado este inconveniente surge la necesidad de encontrar el módulo capaz de realizar la conexión con la ESP32 para incorporar el respectivo código y así poder programar el módulo ESP32, para esto se selecciona el módulo conversor USB a serial RS232 mostrado a continuación.
-
-![rs232](https://user-images.githubusercontent.com/36159520/171522733-846b1c8e-6ebc-4e48-a032-1dcc16e17c52.png)
+Es importante aclarar que la imagen anterior no muestra el posicionamiento final de los módulos, por ende se utilizaron etiquetas y recuadros para diferenciar cada uno. En la izquierda se observa la ESP32 junto con las resistencias, condensadores y botones necesarios para el encendido y apagado. En el medio y la derecha se muestran los módulos descritos en la sección HARDWARE. 
 
 ### PCB
 
