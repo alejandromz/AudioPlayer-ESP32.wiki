@@ -78,7 +78,7 @@ Finalmente el módulo elevador de voltaje usado es el XL6009E1:
 
 ![elevador_voltaje_dagoppi](https://user-images.githubusercontent.com/36159520/171524465-5d137cf3-7120-4432-ae12-6cc93e45bb20.jpg)
 
-Los anteriores módulos fueron elegidos porque sus características son apropiadas para el proyecto y tienen gran disponibilidad en el mercado.
+Los anteriores módulos fueron elegidos porque sus características son apropiadas para el proyecto y tienen gran disponibilidad en el mercado. Se agregó, además, un led a cada diferencia de potencial para evidenciar la correcta alimentación de los módulos 
 
 # Módulo RS232
 
