@@ -268,4 +268,9 @@ para un mejor entendimiento se muestra su modelación en 3D:
 
 
 ## Diseño de la carcasa
+
+
+https://user-images.githubusercontent.com/36159520/172003907-d0420cda-4bd2-4e8f-95f6-d5313365a377.mp4
+
+
 ```**# ## ### **```
