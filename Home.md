@@ -384,6 +384,7 @@ while True:
 ```
 
 ### Reproducir archivo de audio de tarjeta micro SD
+El propósito de integrar el código del modulo micro SD y el amplificador de audio es poder reproducir algo más que tonos; se quiere reproducir archivos de audio previamente subidos al almacenamiento de la tarjeta. Las explicaciones de las partes del código que fueron reutilizadas de las pruebas individuales se van a obviar y el código completo se puede encontrar en [int_SD_Aud.py](https://github.com/alejandromz/AudioPlayer-ESP32/blob/main/test%20code/int_SD_Aud.py).
 ```python
 from machine import I2S
 from machine import Pin
