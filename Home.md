@@ -99,16 +99,22 @@ A continuación, se presenta los códigos y métodos usados para las pruebas de 
 ### Amplificador MAX98357A (I2S)
 Debatiblemente, el módulo más importante para el desarrollo del proyecto es el módulo de audio. Como se estableció previamente, esta tarea va a ser desarrollada por el Amplificador Max98357a mediante el protocolo I2S. A continuación se explica detalladamente la estructura del código desarrollado para implementar este módulo. El código completo se puede encontrar en este mismo repositorio, con el nombre de [i2s_audio.py](https://github.com/alejandromz/AudioPlayer-ESP32/blob/main/test%20code/i2s_audio.py).
 
+Para que se pueda hacer funcionar este modulo se requieren instalar los paquetes _I2S_ y _Pin_. Adicionalmente para este ejemplo se importa una sección del paquete _time_.
 ```python
 from machine import I2S
 from machine import Pin
 from time import sleep_ms
+```
 
+A continuación se deben definir los pines de la ESP32 a los cuales se va a conectar el modulo. Inicialmente esta conexión de pines se puede realizar en cualquier pin GPIO de la tarjeta. En los comentarios del código se hacen explícitos los nombres que se tienen impresos en el modulo.
 
+```python
 bck_pin = Pin(22)   # Pin BCLK
 ws_pin = Pin(21)    # Pin LRC
 sdout_pin = Pin(23) # Pin Din
+```
 
+```python
 audio_out = I2S(1,                                 
                 sck=bck_pin, ws=ws_pin, sd=sdout_pin,
                 mode=I2S.TX,  # breakout board, 
