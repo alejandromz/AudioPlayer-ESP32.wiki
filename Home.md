@@ -430,13 +430,16 @@ print(wav_len)
 pos = wav.seek(44)
 ```
 
+A continuación se crea un arreglo de 1024 bytes, que son los que se van a enviar como buffer a la interfaz I2S en cada iteración del loop. Sin embargo, para poder mejorar la eficiencia del manejo de memoria, no se va a editar directamente este arreglo de bytes sino que se va a editar mediante un memoryview. Esta implementación permite tener la opción de pausar el audio en futuras mejoras del código.
+
 ```python 
 wav_samples = bytearray(1024)
 wav_samples_mv = memoryview(wav_samples)
+```
 
-num_read = wav.readinto(wav_samples_mv)
-num_written = num_read
-num_pos = 0
+Por último, se hace un loop que se va a repetir mientras que la posición en la que estamos leyendo el archivo de audio sea menor a la longitud del mismo. Dentro de este loop simplemente vamos a pasar el buffer mencionado previamente a la interfaz I2S y actualizar la posición dentro del archivo para que los próximos 1024 bytes sean cargados en el arreglo (mediante el memoryview). 
+
+```python
 while  pos < wav_len:
     num_written = audio_out.write(wav_samples_mv)
     pos += num_written
@@ -445,7 +448,7 @@ while  pos < wav_len:
     
 print("Fin del audio.")
 ```
-
+Por último, se imprime en la terminal un mensaje para confirmar que se llega al final del archivo de audio.
 
 ## Desarrollo de la placa en KiKad
 
