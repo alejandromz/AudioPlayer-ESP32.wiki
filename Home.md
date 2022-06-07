@@ -114,17 +114,21 @@ ws_pin = Pin(21)    # Pin LRC
 sdout_pin = Pin(23) # Pin Din
 ```
 
-Es importante aclarar que el módulo tiene otros cuarto pines: dos de alimentación y dos llamados SD y Gain. En este ejemplo, los pines SD se dejan libres ya que no se requiere un valor particular de ganancia y se quiere manejar un sonido mono.
+Es importante aclarar que el módulo tiene otros cuarto pines: dos de alimentación y dos llamados SD y Gain. En este ejemplo, los pines SD se dejan libres ya que no se requiere un valor particular de ganancia y se quiere manejar un sonido mono. Habiendo aclarado esto, el siguiente paso es crear una instancia de la clase I2S llamada _audio\_out_. Para crear esta instancia se requiere definir los Pines, el modo (entrada o salida), el tamaño de la muestra en bits, el formato del audio (estéreo o mono), la frecuencia de muestreo en Hertz, y la longitud interna del buffer (bytes). 
 
 ```python
 audio_out = I2S(1,                                 
                 sck=bck_pin, ws=ws_pin, sd=sdout_pin,
-                mode=I2S.TX,  # breakout board, 
+                mode=I2S.TX, 
                 bits=16,
                 format=I2S.MONO,
                 rate=16000,
                 ibuf=2000)
-               
+```
+
+Por último, simplemente se define una cadena de bits arbitraria que se manda repetidamente a la salida I2S mediante el método _write_. El resultado de esto es un tono intermitente en el parlante conectado al amplificador.
+
+```python             
 samples = bytearray([1,0,1,0,0,0,1,1,1,1,0,1,1,0]*100)
 
 while True:
