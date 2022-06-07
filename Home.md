@@ -1,8 +1,8 @@
 # Descripción del Proyecto
 Este repositorio hace parte del proyecto final para la materia Sistemas Embebidos (2022-1) de la Universidad Nacional de Colombia. En este wiki se va a hacer una documentación detallada de los objetivos generales y específicos del proyecto, las características técnicas del mismo y el proceso de toma de decisiones para llegar a desarrollarlo.
 
-## Objetivos ![objetivos]
-Se plantea desarrollar un sistema capaz de leer audiolibros a una persona de la tercera edad, que no tiene smartphone ni mucha afinidad por la tecnología. Para lograr esto, nos propusimos a crear un sistema embebido que tenga una interfaz de usuario detallada pero fácil de usar con botones físicos, una recolección de audiolibros de la nube que no requiera que el usuario los de descargue manualmente y un sistema de audio que cuente con un buen sonido. El esquema general de lo que se quiere lograr se puede ver a continuación.
+## Objetivos
+La motivación principal del proyecto es desarrollar un sistema capaz de leer audiolibros a una persona de la tercera edad, que no tiene smartphone ni mucha afinidad por la tecnología. Para lograr esto, nos propusimos a crear un sistema embebido que tenga una interfaz de usuario detallada pero fácil de usar con botones físicos, una recolección de audiolibros de la nube que no requiera que el usuario los de descargue manualmente y un sistema de audio que cuente con un buen sonido. El esquema general de lo que se quiere lograr se puede ver a continuación.
 
 ![image](https://user-images.githubusercontent.com/37418752/169307154-3fea7118-0a71-4bf4-b7c6-fd1f40957622.png)
 
@@ -17,7 +17,7 @@ El microcontrolador escogido fue la ESP32, específicamente el módulo ESP32-WRO
 Ya habiendo decidido la tarjeta de desarrollo que se iba a utilizar para el proyecto, el siguiente paso fue determinar el lenguaje de programación en el cual lo íbamos a desarrollar. Para tomar esta decisión la primera consideración que se tomó fue que el lenguaje fuera compatible con la ESP32. Afortunadamente, otro de los puntos fuertes de esta tarjeta es que su arquitectura es compatible con muchos lenguajes de programación. La decisión final de que lenguaje utilizar fue entre C++, Micropython, eLua y Zephyr OS. Todos estos lenguajes presentan algunas ventajas clave, sin embargo, la decisión final fue hacer el desarrollo del proyecto en Micropython (_Marzo 29_). Esta decisión fue justificada por tres factores clave: primero, tomamos en consideración el hecho de que Python es un lenguaje de código abierto muy popular, del cual se pueden encontrar miles de librerías libres con una muy buena documentación, segundo, Python también es conocido por tener mucha facilidad para acceder a recursos web, punto clave para lo que queríamos lograr con el proyecto y tercero es el hecho de que múltiples integrantes del equipo ya tenían experiencia previa con este lenguaje.
 
 ## Hardware
-Los periféricos mínimos necesarios para el correcto funcionamiento del Audio Player son los siguientes:  
+Después de definir las especificaciones funcionales del proyecto, el siguiente paso fue definir las especificaciones técnicas del mismo. En este proceso, fue fundamental definir los módulos físicos que iban a componer el hardware del sistema.  
 
 ### Interfaz Gráfica
 Es necesaria la implementación de una interfaz gráfica para proporcionar un entorno visual sencillo que permita al usuario obtener la información y las acciones disponibles del sistema. Para esto se consideraron dos tipos de displays, un LCD y un Oled. En este caso se escogió el display LCD 16x2 ya que su costo es menor y además, junto con un módulo de comunicación serial I2C permite reducir los pines de conexión de 16 a solamente 4; en la siguiente imagen se muestra el módulo I2C utilizado:
