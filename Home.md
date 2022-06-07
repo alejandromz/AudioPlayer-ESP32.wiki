@@ -138,15 +138,21 @@ while True:
 
 
 ### Lector de tarjeta MicroSD
-A continuación, se desarrolló el código para poder manejar el módulo micro SD. Para el desarrollo de este
+A continuación, se desarrolló el código para poder manejar el módulo micro SD, es decir, para poder tener acceso a sus archivos y que la ESP32 lo reconociera como parte de su almacenamiento interno.
+
 > Para el desarrollo de este ejemplo y para garantizar el correcto funcionamiento de este modulo es indispensable tener acceso a la clase SDCard. Esta no se encuentra actualmente en los paquetes importados, sino que se obtuvo directamente del [Github Oficial de Micropython](https://github.com/micropython/micropython/tree/master/drivers) y se puede encontrar allí directamente o en este mismo repositorio con el nombre [sdcard.py](https://github.com/alejandromz/AudioPlayer-ESP32/blob/main/test%20code/sdcard.py).
-Las conexiones correspondientes se pueden visualizar en el propio código hacia la ESP32 para realizar la respectiva prueba, el código usado es el siguiente:
+
+A continuación se va a realizar una explicación detallada del código que se desarrolló. En términos de paquetes, para manejar el módulo micro SD se requiere importar los paquetes _os_, _SoftSPI_ y _Pin_.
 
 ```python
 import os
 from machine import Pin, SoftSPI
 from sdcard import SDCard
+```
 
+A continuación se deben definir los pines de la ESP32 a los cuales se va a conectar el modulo. Inicialmente esta conexión de pines se puede realizar en cualquier pin GPIO de la tarjeta. Los nombres que se tienen en el programa son los mismos que se tienen impresos en el modulo al lado de cada pin, aclarando que el _Pin(27)_ es el llamado CS en el modulo.
+
+```python
 spisd = SoftSPI(-1,
                 miso=Pin(13),
                 mosi=Pin(12),
