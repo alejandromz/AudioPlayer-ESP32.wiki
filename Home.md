@@ -138,8 +138,8 @@ while True:
 
 
 ### Lector de tarjeta MicroSD
-
-
+A continuación, se desarrolló el código para poder manejar el módulo micro SD. Para el desarrollo de este
+> Para el desarrollo de este ejemplo y para garantizar el correcto funcionamiento de este modulo es indispensable tener acceso a la clase SDCard. Esta no se encuentra actualmente en los paquetes importados, sino que se obtuvo directamente del [Github Oficial de Micropython](https://github.com/micropython/micropython/tree/master/drivers) y se puede encontrar allí directamente o en este mismo repositorio con el nombre [sdcard.py](https://github.com/alejandromz/AudioPlayer-ESP32/blob/main/test%20code/sdcard.py).
 Las conexiones correspondientes se pueden visualizar en el propio código hacia la ESP32 para realizar la respectiva prueba, el código usado es el siguiente:
 
 ```python
