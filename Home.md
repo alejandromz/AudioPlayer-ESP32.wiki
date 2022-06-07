@@ -97,9 +97,7 @@ Como se observa, no es el módulo convencional que tiene ya dispuestos los pines
 A continuación, se presenta los códigos y métodos usados para las pruebas de funcionamiento individuales de cada uno de los módulos antes del montaje completo del proyecto y así garantizar el correcto funcionamiento de cada uno de ellos.
 
 ### Amplificador MAX98357A (I2S)
-
-
-A continuación, se muestra el código implementado para la verificación de su funcionamiento.
+Debatiblemente, el módulo más importante para el desarrollo del proyecto es el módulo de audio. Como se estableció previamente, esta tarea va a ser desarrollada por el Amplificador Max98357a mediante el protocolo I2S. A continuación se explica detalladamente la estructura del código desarrollado para implementar este módulo. El código completo se puede encontrar en este mismo repositorio, con el nombre de [i2s_audio.py](https://github.com/alejandromz/AudioPlayer-ESP32/blob/main/test%20code/i2s_audio.py).
 
 ```python
 from machine import I2S
