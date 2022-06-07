@@ -106,13 +106,15 @@ from machine import Pin
 from time import sleep_ms
 ```
 
-A continuación se deben definir los pines de la ESP32 a los cuales se va a conectar el modulo. Inicialmente esta conexión de pines se puede realizar en cualquier pin GPIO de la tarjeta. En los comentarios del código se hacen explícitos los nombres que se tienen impresos en el modulo.
+A continuación se deben definir los pines de la ESP32 a los cuales se va a conectar el modulo. Inicialmente esta conexión de pines se puede realizar en cualquier pin GPIO de la tarjeta. En los comentarios del código se hacen explícitos los nombres de los pines que se tienen impresos en el modulo.
 
 ```python
 bck_pin = Pin(22)   # Pin BCLK
 ws_pin = Pin(21)    # Pin LRC
 sdout_pin = Pin(23) # Pin Din
 ```
+
+Es importante aclarar que el módulo tiene otros cuarto pines: dos de alimentación y dos llamados SD y Gain. En este ejemplo, los pines SD se dejan libres ya que no se requiere un valor particular de ganancia y se quiere manejar un sonido mono.
 
 ```python
 audio_out = I2S(1,                                 
