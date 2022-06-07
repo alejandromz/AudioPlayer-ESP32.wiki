@@ -385,6 +385,7 @@ while True:
 
 ### Reproducir archivo de audio de tarjeta micro SD
 El propósito de integrar el código del modulo micro SD y el amplificador de audio es poder reproducir algo más que tonos; se quiere reproducir archivos de audio previamente subidos al almacenamiento de la tarjeta. Las explicaciones de las partes del código que fueron reutilizadas de las pruebas individuales se van a obviar y el código completo se puede encontrar en [int_SD_Aud.py](https://github.com/alejandromz/AudioPlayer-ESP32/blob/main/test%20code/int_SD_Aud.py).
+
 ```python
 from machine import I2S
 from machine import Pin
@@ -402,10 +403,6 @@ sd = SDCard(spisd, Pin(27))
 vfs=os.VfsFat(sd)
 os.mount(vfs, '/sd')
 
-WAV_FILE = 'taunt-16k-16bits-mono-12db.wav'
-
-# ----------------------------------------------------------------------------
-
 bck_pin = Pin(22)   # Pin BCLK
 ws_pin = Pin(21)    # Pin LRC
 sdout_pin = Pin(23) # Pin Din
@@ -417,14 +414,23 @@ audio_out = I2S(1,
                 format=I2S.MONO,
                 rate=16000,
                 ibuf=2000)
- 
+```
+Es importante aclarar que en este código todavía no es posible elegir el archivo de audio mediante ninguna interfaz, por lo que el nombre del archivo que se quiere reproducir y su ubicación dentro de la memoria deben ser determinadas previamente. A continuación se puede ver como se almacena el nombre del archivo en la variable _WAV\_FILE_, se determina la ubicación del mismo y se extraen sus datos a la variable _wav_.
+```python
+WAV_FILE = 'taunt-16k-16bits-mono-12db.wav'
 wav_file = '/sd/{}'.format(WAV_FILE)
 wav = open(wav_file,'rb')
+```
 
+A continuación, se determina el tamaño (en bytes) del archivo de audio mediante el método _seek_  y se establece la posición inicial de lectura del archivo en el byte 44, ya que los bytes previos a este son el header del archivo de audio.
+
+```python 
 wav_len = wav.seek(0, 2)
 print(wav_len)
 pos = wav.seek(44)
+```
 
+```python 
 wav_samples = bytearray(1024)
 wav_samples_mv = memoryview(wav_samples)
 
