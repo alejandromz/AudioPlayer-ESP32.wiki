@@ -138,7 +138,7 @@ while True:
 
 
 ### Lector de tarjeta MicroSD
-A continuación, se desarrolló el código para poder manejar el módulo micro SD, es decir, para poder tener acceso a sus archivos y que la ESP32 lo reconociera como parte de su almacenamiento interno.
+A continuación, se desarrolló el código para poder manejar el módulo micro SD, es decir, para poder tener acceso a sus archivos y que la ESP32 lo reconociera como parte de su almacenamiento interno. El código completo se puede encontrar en este mismo repositorio, con el nombre de [mainSD.py](https://github.com/alejandromz/AudioPlayer-ESP32/blob/main/test%20code/mainSD.py)
 
 > Para el desarrollo de este ejemplo y para garantizar el correcto funcionamiento de este modulo es indispensable tener acceso a la clase SDCard. Esta no se encuentra actualmente en los paquetes importados, sino que se obtuvo directamente del [Github Oficial de Micropython](https://github.com/micropython/micropython/tree/master/drivers) y se puede encontrar allí directamente o en este mismo repositorio con el nombre [sdcard.py](https://github.com/alejandromz/AudioPlayer-ESP32/blob/main/test%20code/sdcard.py).
 
@@ -150,7 +150,7 @@ from machine import Pin, SoftSPI
 from sdcard import SDCard
 ```
 
-A continuación se deben definir los pines de la ESP32 a los cuales se va a conectar el modulo. Inicialmente esta conexión de pines se puede realizar en cualquier pin GPIO de la tarjeta. Los nombres que se tienen en el programa son los mismos que se tienen impresos en el modulo al lado de cada pin, aclarando que el _Pin(27)_ es el llamado CS en el modulo.
+A continuación se deben definir los pines de la ESP32 a los cuales se va a conectar el modulo y se crea la instancia de la clase SDCard. Inicialmente esta conexión de pines se puede realizar en cualquier pin GPIO de la tarjeta. Los nombres que se tienen en el programa son los mismos que se tienen impresos en el modulo al lado de cada pin, aclarando que el _Pin(27)_ es el llamado CS en el modulo.
 
 ```python
 spisd = SoftSPI(-1,
@@ -158,7 +158,11 @@ spisd = SoftSPI(-1,
                 mosi=Pin(12),
                 sck=Pin(14))
 sd = SDCard(spisd, Pin(27))
+```
 
+Teniendo esta instancia asociada al modulo físico ya se puede asociar este almacenamiento con el almacenamiento interno de la ESP32. Esto se logra mediante el método _VfsFat_ y se asocia a un directorio llamado /sd mediante el método _mount_. Ejecutando el código se va a visualiza el almacenamiento interno de la ESP32 antes y despúes de asociar la tarjeta SD y además se muestran los archivos dentro der la misma.
+
+```python
 print('Directory: {}'.format(os.listdir()))
 vfs=os.VfsFat(sd)
 os.mount(vfs, '/sd')
@@ -166,7 +170,6 @@ print('Directory: {}'.format(os.listdir()))
 os.chdir('sd')
 print('Directory SD: {}'.format(os.listdir()))
 ```
-Considere que se hace la importación del archivo sdcard.py anexo en las carpetas de código anexas a este proyecto. con este código de prueba se espera que el módulo sea capaz de acceder a las subcarpetas hasta llegar al directorio de la SD donde se va a mostrar el listado de los archivos almacenados en la tarjeta SD. 
 
 
 ### Joystick
