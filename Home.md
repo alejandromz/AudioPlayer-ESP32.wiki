@@ -225,7 +225,7 @@ Se espera a que el texto (hello world) sea mostrado en la pantalla del display L
 
 ## Integración del Software
 
-### Menú a partir de joystick, microSD y LCD.
+### Menú a partir de joystick y LCD.
 
 Inicialmente se realiza la integración de los módulos Joystick, LCD y Lector micro SD para la construcción de una interfaz sencilla e intuitiva para el usuario, con la estructura de un menú listado, donde se pretende mostrar en la pantalla LCD el nombre de los archivos, carpetas y subcarpetas que se encuentran almacenados en la memoria SD, y así mismo se pretende navegar por medio de la palanca del módulo Joystick, si se detecta que la palanca baja o sube, se señalara con una flecha el archivo que esta sobre seleccionado subiendo y bajando esa flecha, para un mejor entendimiento de la navegabilidad.
 
@@ -282,6 +282,64 @@ while True:
 
 Logrando el siguiente resultado:
 
+### Menú a partir de joystick, LCD y tarjeta micro SD.
+
+
+### Reproducir archivo de audio de tarjeta micro SD
+```python
+from machine import I2S
+from machine import Pin
+from time import sleep_ms
+import os
+from machine import Pin, SoftSPI
+from sdcard import SDCard
+
+spisd = SoftSPI(-1,
+                miso=Pin(13),
+                mosi=Pin(12),
+                sck=Pin(14))
+sd = SDCard(spisd, Pin(27))
+
+vfs=os.VfsFat(sd)
+os.mount(vfs, '/sd')
+
+WAV_FILE = 'taunt-16k-16bits-mono-12db.wav'
+
+# ----------------------------------------------------------------------------
+
+bck_pin = Pin(22)   # Pin BCLK
+ws_pin = Pin(21)    # Pin LRC
+sdout_pin = Pin(23) # Pin Din
+
+audio_out = I2S(1,
+                sck=bck_pin, ws=ws_pin, sd=sdout_pin,
+                mode=I2S.TX,
+                bits=16,
+                format=I2S.MONO,
+                rate=16000,
+                ibuf=2000)
+ 
+wav_file = '/sd/{}'.format(WAV_FILE)
+wav = open(wav_file,'rb')
+
+wav_len = wav.seek(0, 2)
+print(wav_len)
+pos = wav.seek(44)
+
+wav_samples = bytearray(1024)
+wav_samples_mv = memoryview(wav_samples)
+
+num_read = wav.readinto(wav_samples_mv)
+num_written = num_read
+num_pos = 0
+while  pos < wav_len:
+    num_written = audio_out.write(wav_samples_mv)
+    pos += num_written
+    wav.seek(pos)
+    wav.readinto(wav_samples_mv)
+    
+print("Fin del audio.")
+```
 
 
 ## Desarrollo de la placa en KiKad
